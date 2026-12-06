@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 import { site } from "@/content/site";
 
@@ -12,14 +14,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: site.title, description: site.description },
 };
 
-export const viewport: Viewport = { themeColor: "#e7ebe9", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f2eee6", width: "device-width", initialScale: 1 };
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
   jobTitle: "Full-stack developer",
-  email: `mailto:${site.email}`,
+  ...(site.email ? { email: `mailto:${site.email}` } : {}),
   address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
   sameAs: ["https://github.com/elinam-dev", "https://www.linkedin.com/in/kateyelinam/"],
 };

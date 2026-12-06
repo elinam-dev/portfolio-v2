@@ -4,6 +4,11 @@
 
 export type Link = { label: string; href: string };
 
+// The contact address comes from the NEXT_PUBLIC_CONTACT_EMAIL setting in Vercel,
+// so it is not stored in the code. Email links hide themselves when it is not set.
+const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+const mail = email ? [{ label: "Email me", href: `mailto:${email}` }] : [];
+
 export type Project = {
   name: string;
   kind: string;
@@ -12,6 +17,7 @@ export type Project = {
   built: string;
   stack: string[];
   links: Link[];
+  featured?: boolean;
 };
 
 export type Role = {
@@ -22,7 +28,7 @@ export type Role = {
 };
 
 export type Block =
-  | { type: "intro"; name: string; line: string; detail: string; links: Link[] }
+  | { type: "intro"; name: string; before: string; words: string[]; after: string; detail: string; status: string; links: Link[] }
   | { type: "work"; id: string; heading: string; lead: string; projects: Project[] }
   | { type: "experience"; id: string; heading: string; roles: Role[] }
   | { type: "stack"; id: string; heading: string; groups: { label: string; items: string[] }[] }
@@ -34,18 +40,21 @@ export const site = {
   description:
     "Full-stack developer in Accra, Ghana. I build and ship Next.js products for real businesses: e-commerce, learning platforms, inventory systems and AI agent workflows.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kateyelinam.vercel.app",
-  email: "kateyelinam@gmail.com",
+  email,
 };
 
 export const blocks: Block[] = [
   {
     type: "intro",
     name: "Katey Elinam",
-    line: "I build web products that businesses in Ghana actually run on.",
+    before: "I build",
+    words: ["e-commerce stores", "learning platforms", "inventory systems", "AI agent workflows"],
+    after: "that businesses in Ghana actually run on.",
     detail:
-      "Full-stack developer since 2020, working in Next.js, TypeScript and Postgres. I've shipped e-commerce, learning platforms and inventory systems, trained AI models at micro1, and I run two businesses of my own. I also study Earth Science at the University of Ghana, which is why the ground behind this text keeps moving.",
+      "Full-stack developer since 2020, working in Next.js, TypeScript and Postgres. I've shipped stores, learning platforms and inventory systems, trained AI models at micro1, and I run two businesses of my own. I also study Earth Science at the University of Ghana.",
+    status: "Open to remote full-stack and front-end roles",
     links: [
-      { label: "Email me", href: "mailto:kateyelinam@gmail.com" },
+      ...mail,
       { label: "CV (PDF)", href: "/Katey-Elinam-CV.pdf" },
       { label: "GitHub", href: "https://github.com/elinam-dev" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/kateyelinam/" },
@@ -67,6 +76,7 @@ export const blocks: Block[] = [
           "A full store with customer accounts, Paystack payments (Mobile Money and card), nationwide delivery with location-based fees, pay-on-delivery in Accra, loyalty points, referrals, promo codes, back-in-stock alerts, a watch-repair request flow and an admin dashboard for orders and stock.",
         stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Paystack", "Tailwind"],
         links: [{ label: "anywatchhub.company", href: "https://anywatchhub.company" }],
+        featured: true,
       },
       {
         name: "HostelHunt",
@@ -194,7 +204,7 @@ export const blocks: Block[] = [
     id: "contact",
     heading: "Work with me",
     line: "Open to remote full-stack and front-end roles, and to freelance projects. Email is the fastest way to reach me.",
-    email: "kateyelinam@gmail.com",
+    email,
     links: [
       { label: "GitHub", href: "https://github.com/elinam-dev" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/kateyelinam/" },
